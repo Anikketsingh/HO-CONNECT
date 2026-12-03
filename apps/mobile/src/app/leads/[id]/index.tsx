@@ -126,6 +126,7 @@ export default function LeadDetail() {
               <Card>
                 <Line label={t("Interested in")} value={lead.interests.map((x) => t(x)).join(', ')} />
                 <Line label={t("Prefers")} value={lead.preferredCentre ? `${t(lead.preferredModeLabel)}: ${lead.preferredCentre}` : t(lead.preferredModeLabel)} />
+                {lead.referringStylist ? <Line label={t("Referred by")} value={lead.referringStylist} /> : null}
                 {lead.benefitText ? <Line label={t("Benefit")} value={lead.benefitText} /> : null}
               </Card>
 

@@ -13,7 +13,7 @@ import { createSendSmsHandler, parseHookPhone } from '../functions/send-sms/hand
 const KEY = randomBytes(32);
 const SECRET = `v1,whsec_${KEY.toString('base64')}`;
 const NOW = 1_800_000_000;
-const TEMPLATE = 'Your HairOriginals-AiTryOn verification code is {otp}. Do not share it with anyone.';
+const TEMPLATE = 'Your HairOriginals referral OTP is {otp}. Use it only if you agree to be contacted by HairOriginals. Valid up to 72 hours.';
 
 const ENV: Record<string, string> = {
   SEND_SMS_HOOK_SECRET: SECRET,
@@ -21,7 +21,7 @@ const ENV: Record<string, string> = {
   NIMBUS_PASSWORD: 'p@ss word&=x',
   NIMBUS_SENDER_ID: 'HAIROG',
   NIMBUS_ENTITY_ID: '1701165425595415105',
-  NIMBUS_TEMPLATE_ID: '1707178394111991016',
+  NIMBUS_TEMPLATE_ID: '1777179603539693995',
   NIMBUS_OTP_TEMPLATE: TEMPLATE,
 };
 
@@ -83,12 +83,12 @@ describe('send-sms hook: delivery', () => {
       Password: 'p@ss word&=x',
       SenderID: 'HAIROG',
       Phno: '9876543210',
-      Msg: 'Your HairOriginals-AiTryOn verification code is 482913. Do not share it with anyone.',
+      Msg: 'Your HairOriginals referral OTP is 482913. Use it only if you agree to be contacted by HairOriginals. Valid up to 72 hours.',
       EntityID: '1701165425595415105',
-      TemplateID: '1707178394111991016',
+      TemplateID: '1777179603539693995',
     });
     // Spaces must go as %20, never "+", or the carrier rejects the template match.
-    expect(raw).toContain('Msg=Your%20HairOriginals-AiTryOn%20verification%20code%20is%20482913.');
+    expect(raw).toContain('Msg=Your%20HairOriginals%20referral%20OTP%20is%20482913.');
     expect(raw).not.toContain('Your+');
   });
 

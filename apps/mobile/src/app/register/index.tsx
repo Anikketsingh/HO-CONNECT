@@ -7,7 +7,7 @@ import { Notice, SelectField, StepHeader, TextField } from '@/components/form';
 import { Button } from '@/components/ui';
 import { api, errorMessage } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { fieldErrors, useRegistration } from '@/lib/registration';
+import { businessNameCopy, fieldErrors, useRegistration } from '@/lib/registration';
 import { colors, fonts } from '@/theme';
 import { t } from '@/i18n';
 
@@ -53,13 +53,20 @@ export default function BusinessStep() {
     () => (options?.centres ?? []).map((c) => ({ value: c.id, label: c.name, sublabel: c.city })),
     [options],
   );
+  const selectedTypeSlug =
+    options?.partnerTypes.find((pt) => pt.id === form.partnerTypeId)?.slug ?? application?.partnerType.slug ?? null;
+  const nameCopy = businessNameCopy(selectedTypeSlug);
+
   const stateOptions = useMemo(() => (options?.states ?? []).map((s) => ({ value: s, label: s })), [options]);
 
   async function save() {
     setError(null);
     const parsed = partnerProfileInputSchema.safeParse(form);
     if (!parsed.success) {
-      setErrors(fieldErrors(parsed.error.issues));
+      const errs = fieldErrors(parsed.error.issues);
+      // The schema says "Business name"; say "salon name", "stylist name"… to match the label.
+      if (errs.businessName && form.businessName.trim().length < 2) errs.businessName = t(nameCopy.missing);
+      setErrors(errs);
       setError(t('Please fix the highlighted fields.'));
       return;
     }
@@ -116,11 +123,11 @@ export default function BusinessStep() {
             {errors.partnerTypeId ? <Text style={styles.error}>{t("Choose what kind of partner you are.")}</Text> : null}
 
             <TextField
-              label={t("Business name")}
+              label={t(nameCopy.label)}
               value={form.businessName}
               onChangeText={set('businessName')}
               error={errors.businessName}
-              placeholder="e.g. Glow Studio"
+              placeholder={t(nameCopy.placeholder)}
               autoCapitalize="words"
             />
             <TextField

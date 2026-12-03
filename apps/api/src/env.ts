@@ -21,7 +21,8 @@ const envSchema = z.object({
     .transform((v) =>
       v
         .split(',')
-        .map((s) => s.trim())
+        // Browsers send the origin without a trailing slash, so "https://x.app/" must match "https://x.app".
+        .map((s) => s.trim().replace(/\/+$/, ''))
         .filter(Boolean),
     ),
   /** 32 random bytes, base64 — encrypts PAN and payout details. */

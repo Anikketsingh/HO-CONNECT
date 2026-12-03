@@ -540,8 +540,8 @@ $PG/pg_ctl -D /tmp/hoc-pg stop
 - Editing legal text and the Experience Centres has no screen yet (LAUNCH.md has the SQL), the dashboard is English only, and the Play Store steps need your Google account (LAUNCH.md).
 - The **partner terms and customer consent text are still draft placeholders** (version 0.1-draft): replace them with
   legally reviewed text before real partners or customers see them.
-- The consent SMS currently uses the AI try-on template ("…HairOriginals-AiTryOn verification code… Do not share it with
-  anyone"). Register a consent-specific template and switch with `npm run message-template`.
+- The consent SMS uses its own DLT template (`HOCONNECT`, approved 30 Nov 2026). It doesn't name the partner, and its
+  "72 hours" is fixed text.
 - TDS defaults to 0%; confirm the rate and thresholds with finance.
 - The public QR page has no CAPTCHA yet (see the README before a public launch).
 - No automatic CRM/ERP connection: agents check DigiCuro by hand (phase 2).

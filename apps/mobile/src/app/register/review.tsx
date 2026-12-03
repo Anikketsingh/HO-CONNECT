@@ -7,7 +7,7 @@ import { Checkbox, Notice, StepHeader } from '@/components/form';
 import { Button, Card } from '@/components/ui';
 import { api, errorMessage } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { useRegistration, type RegistrationStep } from '@/lib/registration';
+import { businessNameCopy, useRegistration, type RegistrationStep } from '@/lib/registration';
 import { colors, fonts } from '@/theme';
 import { t } from '@/i18n';
 
@@ -78,7 +78,7 @@ export default function ReviewStep() {
         <View style={styles.body}>
           <Section title={t("Business")} step="/register">
             <Line label={t("Type")} value={t(application.partnerType.name)} />
-            <Line label={t("Business")} value={application.businessName} />
+            <Line label={t(businessNameCopy(application.partnerType.slug).short)} value={application.businessName} />
             <Line label={t("Owner")} value={application.ownerName} />
             <Line label={t("Address")} value={[application.addressLine, application.city, application.state, application.pincode].filter(Boolean).join(', ')} />
             <Line label={t("Nearest EC")} value={application.homeCentre ? `${application.homeCentre.name}, ${application.homeCentre.city}` : null} />

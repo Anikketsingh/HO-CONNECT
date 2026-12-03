@@ -93,6 +93,7 @@ const newLead = (overrides: Record<string, unknown> = {}) => ({
   preferredMode: 'ec_visit',
   preferredCentreId: centreId,
   notes: 'Thinning at the crown, prefers weekends',
+  referringStylist: '  Anjali  ',
   ...overrides,
 });
 
@@ -181,12 +182,14 @@ describe.skipIf(!url)('leads (Postgres)', () => {
       stageLabel: 'Waiting for customer confirmation',
       customerTypeLabel: null,
       consent: { pending: true, canResend: true, resendsLeft: 1 },
+      referringStylist: 'Anjali',
     });
     expect(JSON.stringify(body)).not.toContain('Thinning'); // partner notes stay in the dashboard
 
     const sms = sent.at(-1)!;
     expect(sms.to).toBe('9999900001');
-    expect(sms.body).toMatch(/^\d{6} is your OTP to confirm your referral to HairOriginals by Glow Studio\. Valid for 72 hours/);
+    expect(sms.body).toMatch(/^Your HairOriginals referral OTP is \d{6}\. Use it only if you agree to be contacted by HairOriginals\. Valid up to 72 hours\.$/);
+    expect(sms.templateId).toBe('1777179603539693995');
     const [rec] = await db.select().from(consentRecords).where(eq(consentRecords.leadId, leadId));
     expect(rec!.otpHash).toMatch(/^[0-9a-f]{64}$/);
     expect(rec!.otpHash).not.toContain(lastCode('9999900001'));
@@ -302,7 +305,7 @@ describe.skipIf(!url)('leads (Postgres)', () => {
     expect(text).not.toContain('DC-4471');
 
     const detail = (await req('GET', `/admin/leads/${leadId}`, 'agent')).json();
-    expect(detail).toMatchObject({ customerType: 'existing_customer', crmRef: 'DC-4471', verifiedBy: 'Ravi Agent', notes: 'Thinning at the crown, prefers weekends' });
+    expect(detail).toMatchObject({ customerType: 'existing_customer', crmRef: 'DC-4471', verifiedBy: 'Ravi Agent', notes: 'Thinning at the crown, prefers weekends', referringStylist: 'Anjali' });
     expect(detail.consents).toHaveLength(2);
     expect(detail.events.find((e: { type: string }) => e.type === 'verified').note).toBe('Bought a patch in 2024');
   });

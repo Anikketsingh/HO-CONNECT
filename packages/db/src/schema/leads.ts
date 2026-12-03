@@ -86,6 +86,8 @@ export const leads = pgTable(
     preferredCentreId: uuid('preferred_centre_id').references(() => centres.id),
     /** Partner's note to HO. Visible in the dashboard only. */
     notes: text('notes'),
+    /** Optional: the stylist at the partner's business who referred this customer. */
+    referringStylist: text('referring_stylist'),
 
     consentStatus: consentStatus('consent_status').notNull().default('pending'),
     consentRequestedAt: tsz('consent_requested_at'),

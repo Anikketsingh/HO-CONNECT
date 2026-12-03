@@ -156,7 +156,7 @@ describe.skipIf(!url)('referral page, reminders, push, earnings (Postgres)', () 
     leadId = res.json().leadId;
     expect(res.json().devCode).toBeUndefined();
     expect(sent.at(-1)).toMatchObject({ to: '9999900001' });
-    expect(sent.at(-1)!.body).toMatch(/^\d{6} is your OTP to confirm your referral to HairOriginals by Glow Studio\./);
+    expect(sent.at(-1)!.body).toMatch(/^Your HairOriginals referral OTP is \d{6}\. /);
 
     const [lead] = await w.db.select().from(leadsTable).where(eq(leadsTable.id, leadId));
     expect(lead).toMatchObject({ channel: 'qr', partnerId: glowId, createdByPartnerUserId: null, stage: 'awaiting_consent', customerPhone: '9999900001' });

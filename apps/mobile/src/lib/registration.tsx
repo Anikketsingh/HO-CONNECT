@@ -9,6 +9,26 @@ import { api, errorMessage } from './api';
 import { t } from '@/i18n';
 import { useAuth } from './auth';
 
+/**
+ * Step 1 asks for the name that fits the partner type: a salon gives its salon name, a freelancer their stylist name.
+ * Keyed by partner-type slug; any other or not-yet-chosen type falls back to "Business name".
+ */
+const BUSINESS_NAME_COPY: Record<string, { label: string; short: string; placeholder: string; missing: string }> = {
+  salon: { label: 'Salon name', short: 'Salon', placeholder: 'e.g. Glow Salon', missing: 'Enter your salon name' },
+  parlour: { label: 'Parlour name', short: 'Parlour', placeholder: 'e.g. Glow Beauty Parlour', missing: 'Enter your parlour name' },
+  freelancer: {
+    label: 'Stylist name',
+    short: 'Stylist name',
+    placeholder: 'The name your clients know you by',
+    missing: 'Enter your stylist name',
+  },
+};
+const DEFAULT_BUSINESS_NAME_COPY = { label: 'Business name', short: 'Business', placeholder: 'e.g. Glow Studio', missing: 'Enter your business name' };
+
+export function businessNameCopy(partnerTypeSlug: string | null | undefined) {
+  return (partnerTypeSlug && BUSINESS_NAME_COPY[partnerTypeSlug]) || DEFAULT_BUSINESS_NAME_COPY;
+}
+
 interface RegistrationContextValue {
   options: RegistrationOptions | null;
   /** null until step 1 has been saved. */

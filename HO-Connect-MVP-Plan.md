@@ -312,7 +312,7 @@ Webhooks for CRM, ERP or Shopify; automatic customer-type lookup; booking from t
 - Legal: partner T&C and customer consent text
 - First commission plan values and the first referral benefit (entered as settings, not code)
 - Document checklist per partner type
-- SMS: **Nimbus** (decided). Partner login reuses the existing DLT OTP template. Register on the DLT portal: (a) an HO Connect OTP template if the SMS should not say "AiTryOn", and (b) a **customer consent** template naming the partner and the purpose (needed for M2). WhatsApp provider still to decide
+- SMS: **Nimbus** (decided). Partner login and the customer consent OTP both use the DLT template `HOCONNECT` (`1777179603539693995`, approved 30 Nov 2026 on STPL). WhatsApp provider still to decide
 - Supabase project (Mumbai region), Google Play Console account under Krisoriginals Pvt Ltd, domain (e.g. `connect.hairoriginals.com`)
 - Brand assets for the app
 
@@ -467,7 +467,7 @@ ho-connect/
 
 ## 16. Open questions (remaining)
 
-1. **DLT templates:** partner OTPs currently go out on the AI try-on template ("Your HairOriginals-AiTryOn verification code is …"). Register an HO Connect wording? And the customer consent template (M2) needs registering. WhatsApp provider for notifications is still open.
+1. **DLT templates:** resolved. Partner login and customer consent OTPs use the HO Connect template `HOCONNECT`. The reminder (nudge) template still needs registering. WhatsApp provider for notifications is still open.
 2. **Shopify:** do online orders flow into the DigiCuro ERP? (Deferred.)
 3. **Logo master files:** marketing's original files (AI/PDF), a white version for dark backgrounds, and a square mark for the app icon.
 

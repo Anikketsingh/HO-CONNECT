@@ -22,8 +22,8 @@ need your Google account, so they are written as instructions.
   -- and the same with kind 'customer_consent'. Use {{partner_name}} where the partner's name should appear.
   ```
 - [ ] **SMS templates (DLT).** Register with your SMS provider, then set them with `npm run message-template -w @hoc/api`:
-  1. a **customer consent** template that names the partner and the purpose (replaces the AI try-on one, which tells the
-     customer *not* to share the code, while this flow asks them to read it out);
+  1. ~~a **customer consent** template~~ Done: `HOCONNECT` (`1777179603539693995`), approved 30 Nov 2026 and set by
+     `npm run db:seed`. On a database seeded earlier, set it with `--key consent_otp` (see the README);
   2. the **reminder** template (`customer_nudge`). Until it is set, the "Send a reminder" button stays hidden.
 - [ ] **Money rules, with finance:** commission rates per category and customer type (Settings → Commission), the
   **TDS rate and any threshold** (Settings → General → TDS; it is 0% until you set it), the minimum payout, the hold
@@ -162,6 +162,7 @@ compared with your ad leads, commission per sale compared with ad cost per custo
 - [ ] Hindi texts read by a native speaker
 - [ ] One partner onboarded end to end, and one payout paid with a UTR
 - [ ] Migration `0004_custom_qr_codes` applied (`npm run db:migrate`): the dashboard's QR codes page needs it
+- [ ] Migration `0005_lead_referring_stylist` applied (`npm run db:migrate`) **before** deploying the API that adds the stylist field: without the column, adding a lead fails
 - [ ] AI try-on app deployed with the partner attribution change (its `lib/attribution.ts`: a `utm_source=ho_connect`
       scan beats an earlier ad visit), and one partner try-on QR checked end to end into DigiCuro (TESTING.md TRY-6)
 

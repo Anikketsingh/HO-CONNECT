@@ -21,6 +21,7 @@ export default function NewLead() {
   const [mode, setMode] = useState<PreferredMode>('ho_decides');
   const [centreId, setCentreId] = useState<string | null>(null);
   const [notes, setNotes] = useState('');
+  const [stylist, setStylist] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -45,6 +46,7 @@ export default function NewLead() {
       preferredMode: mode,
       preferredCentreId: mode === 'ec_visit' ? centreId : null,
       notes,
+      referringStylist: stylist,
     };
     const parsed = leadInputSchema.safeParse(body);
     if (!parsed.success) {
@@ -199,6 +201,19 @@ export default function NewLead() {
                 searchPlaceholder={t("Search by city or centre")}
               />
             ) : null}
+
+            <TextField
+              label={t("Referred by stylist (optional)")}
+              value={stylist}
+              onChangeText={(v) => {
+                setStylist(v);
+                clear('referringStylist');
+              }}
+              error={errors.referringStylist}
+              maxLength={80}
+              autoCapitalize="words"
+              placeholder={t("Name of the stylist who referred this customer")}
+            />
 
             <TextField
               label={t("Notes for HairOriginals (optional)")}

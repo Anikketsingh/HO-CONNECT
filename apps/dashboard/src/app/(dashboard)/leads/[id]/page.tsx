@@ -348,6 +348,7 @@ export default function LeadPage() {
                 {PREFERRED_MODE_LABELS[lead.preferredMode]}
                 {lead.preferredCentre ? ` · ${lead.preferredCentre}` : ''}
               </Row>
+              <Row label="Stylist">{lead.referringStylist}</Row>
               <Row label="Partner's note">{lead.notes}</Row>
               <Row label="DigiCuro ref">{lead.crmRef}</Row>
               <Row label="Benefit">{lead.benefit ? lead.benefit.customerText : 'None'}</Row>

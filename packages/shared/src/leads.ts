@@ -62,6 +62,8 @@ export const leadInputSchema = z
     preferredMode: z.enum(PREFERRED_MODES).default('ho_decides'),
     preferredCentreId: z.uuid().nullish(),
     notes: z.string().trim().max(500, 'Keep notes under 500 characters').optional().transform((v) => v || null),
+    /** Optional: the stylist who referred the customer, for the partner's own tracking. */
+    referringStylist: z.string().trim().max(80, 'Name is too long').optional().transform((v) => v || null),
   })
   .refine((v) => v.preferredMode !== 'ec_visit' || !!v.preferredCentreId, {
     message: 'Choose the experience centre',
@@ -113,6 +115,7 @@ export const partnerLeadDetailSchema = partnerLeadSchema.extend({
   interests: z.array(z.string()),
   preferredModeLabel: z.string(),
   preferredCentre: z.string().nullable(),
+  referringStylist: z.string().nullable(),
   benefitText: z.string().nullable(),
   ownedUntil: z.string().nullable(),
   consent: z.object({
@@ -176,6 +179,7 @@ export const adminLeadDetailSchema = adminLeadRowSchema.extend({
   interests: z.array(z.string()),
   preferredCentre: z.string().nullable(),
   notes: z.string().nullable(),
+  referringStylist: z.string().nullable(),
   crmRef: z.string().nullable(),
   ownedUntil: z.string().nullable(),
   benefit: z.object({ name: z.string(), customerText: z.string() }).nullable(),

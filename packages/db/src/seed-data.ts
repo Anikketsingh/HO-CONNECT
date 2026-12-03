@@ -115,7 +115,10 @@ export const MESSAGE_TEMPLATES = [
   {
     key: 'consent_otp',
     channel: 'sms' as const,
-    body: '{{otp}} is your OTP to confirm your referral to HairOriginals by {{partner_name}}. Valid for {{hours}} hours. - HairOriginals',
+    // DLT template "HOCONNECT" (STPL, header HAIROG), approved 30 Nov 2026. Must match it byte for byte.
+    // "72 hours" is fixed text: changing consent_expiry_hours means registering a new template.
+    body: 'Your HairOriginals referral OTP is {{otp}}. Use it only if you agree to be contacted by HairOriginals. Valid up to 72 hours.',
+    providerTemplateId: '1777179603539693995',
   },
   {
     key: 'customer_welcome',

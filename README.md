@@ -93,9 +93,8 @@ temporary password, change it under **Account**.
 
 Partners log in with a phone OTP. Supabase Auth generates, stores and checks the code and issues the session; it
 hands only the **delivery** to the `send-sms` Edge Function (the *Send SMS* auth hook), which sends it through
-**Nimbus** on HairOriginals' DLT-registered template. This is the same provider, sender ID (`HAIROG`), entity and
-template as the AI try-on project. HO Connect's hook is India-only: it refuses anything that is not a valid +91
-mobile before calling Nimbus.
+**Nimbus** (sender ID `HAIROG`) on the DLT template `HOCONNECT` (`1777179603539693995`), the same one the customer
+consent SMS uses. The hook is India-only: it refuses anything that is not a valid +91 mobile before calling Nimbus.
 
 Needs the Supabase CLI (`brew install supabase/tap/supabase`) and `supabase login` once. No Docker needed:
 `--use-api` bundles on Supabase's side. Run this first in the repo root, so the commands below can be pasted as is:
@@ -109,7 +108,7 @@ export SUPABASE_ANON_KEY=$(grep '^SUPABASE_ANON_KEY=' .env | cut -d= -f2-)
    ```bash
    cp supabase/functions/.env.example supabase/functions/.env
    ```
-   Copy `NIMBUS_USER_ID` and `NIMBUS_PASSWORD` from the AI try-on project's `.env`. The sender, entity, template ID
+   Fill in `NIMBUS_USER_ID` and `NIMBUS_PASSWORD` (HairOriginals' Nimbus account). The sender, entity, template ID
    and template text are pre-filled. Leave `SEND_SMS_HOOK_SECRET` for step 3.
 2. **Deploy the function**
    ```bash
@@ -128,7 +127,7 @@ export SUPABASE_ANON_KEY=$(grep '^SUPABASE_ANON_KEY=' .env | cut -d= -f2-)
 5. **Enable phone login.** Dashboard → **Authentication → Sign In / Providers → Phone**:
    - Enable the Phone provider, and allow new users to sign up (partners register themselves).
    - If the form insists on an SMS provider, choose Twilio with placeholder values. While the hook is on they are
-     never used; the try-on project does the same.
+     never used.
    - OTP length **6**, OTP expiry **300** seconds. The *SMS message* field is ignored: the hook sends the
      DLT text from `NIMBUS_OTP_TEMPLATE`.
    - **Leave "Test phone numbers" empty.** Test numbers skip the hook and work on the live project for anyone who
@@ -337,7 +336,8 @@ single source of truth.
 ## Customer consent SMS
 
 When a partner adds a lead, the API texts the customer a 6-digit code using the `consent_otp` row of
-`message_templates` ("{{otp}} is your OTP to confirm your referral to HairOriginals by {{partner_name}}…").
+`message_templates` ("Your HairOriginals referral OTP is {{otp}}. Use it only if you agree to be contacted by
+HairOriginals. Valid up to 72 hours.", DLT template `HOCONNECT`, id `1777179603539693995`).
 Only an HMAC of the code is stored. The lead expires if not confirmed within 72 hours (Settings), and the
 partner can resend the code once.
 
@@ -350,9 +350,9 @@ partner can resend the code once.
   npm run consent-template -w @hoc/api -- --template-id <DLT id> --body "Your … code is {{otp}}. …"
   npm run consent-template -w @hoc/api -- --from-env   # use NIMBUS_TEMPLATE_ID / NIMBUS_OTP_TEMPLATE from .env
   ```
-  **Currently** the project uses the AI try-on OTP template ("Your HairOriginals-AiTryOn verification code is …
-  Do not share it with anyone."), set with `--from-env`. Register a consent-specific template (naming the partner
-  and the purpose) and switch to it with the first command.
+  `npm run db:seed` sets the approved `HOCONNECT` template on a new database. For an existing one, run the first
+  command with that id and text, or with `--from-env` (partner login uses the same template). The text says
+  "72 hours", so changing the consent expiry in Settings means registering a new template.
   Each variable is cut to 30 characters (the DLT limit). If the template id is missing, sending fails and the
   partner sees "Resend code".
 - To switch consent off entirely (not recommended), insert `('require_customer_otp', false)` into `settings`:

@@ -36,6 +36,13 @@
       "when": 1794067880326,
       "tag": "0004_custom_qr_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796276339251,
+      "tag": "0005_lead_referring_stylist",
+      "breakpoints": true
     }
   ]
 }

@@ -84,6 +84,7 @@ export interface LeadFields {
   preferredMode: (typeof PREFERRED_MODES)[number];
   preferredCentreId?: string | null;
   notes: string | null;
+  referringStylist?: string | null;
 }
 
 /** Who is creating a lead: a partner in the app, or a customer through the public QR / link page. */
@@ -420,6 +421,7 @@ export function createLeadService({
       interests: cats.map((c) => c.name),
       preferredModeLabel: PREFERRED_MODE_LABELS[l.preferredMode],
       preferredCentre: centre[0] ? `${centre[0].name}, ${centre[0].city}` : null,
+      referringStylist: l.referringStylist,
       benefitText: snapshot?.partnerText ?? snapshot?.customerText ?? null,
       ownedUntil: iso(l.ownedUntil),
       consent: { pending, expiresAt: pending ? iso(l.consentExpiresAt) : null, canResend: pending && resendsLeft > 0, resendsLeft },
@@ -604,6 +606,7 @@ export function createLeadService({
             preferredMode: input.preferredMode,
             preferredCentreId: input.preferredCentreId ?? null,
             notes: input.notes,
+            referringStylist: input.referringStylist ?? null,
             consentStatus: requireOtp ? 'pending' : 'not_required',
             consentRequestedAt: t,
             consentExpiresAt: requireOtp ? new Date(t.getTime() + s.consent_expiry_hours * 3600_000) : null,
@@ -1073,6 +1076,7 @@ export function createLeadService({
         consultation: l.consultationMode ? { mode: l.consultationMode, at: iso(l.consultationAt) } : null,
         interests: cats.map((c) => c.name),
         notes: l.notes,
+        referringStylist: l.referringStylist,
         crmRef: l.crmRef,
         ownedUntil: iso(l.ownedUntil),
         benefit: l.benefitSnapshot ? { name: l.benefitSnapshot.name, customerText: l.benefitSnapshot.customerText } : null,
